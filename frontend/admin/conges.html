@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SILMA — Conges</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="./admin.css"></head>
+<body>
+<header class="header">
+  <div class="header-left"><button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+  <div class="header-brand"><img src="../assets/img/logo.png" alt="SILMA SAS" style="height:46px;object-fit:contain"></div></div>
+  <div class="header-right"><div class="header-user"><div class="user-avatar" id="user-avatar"></div><span id="header-username"></span></div>
+  <button class="btn-logout" onclick="logout()">Deconnexion</button></div>
+</header>
+<div class="app-layout">
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar"><nav class="sidebar-nav">
+    <a href="./dashboard.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="./employes.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="nav-label">Employés</span></a>
+    <a href="./zones.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="nav-label">Zones</span></a>
+    <a href="./acces.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="nav-label">Accès</span></a>
+    <a href="./visiteurs.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span class="nav-label">Visiteurs</span></a>
+    <a href="./presence.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Présences</span></a>
+    <a href="./conges.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Congés</span></a>
+    <a href="./rapports.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Rapports</span></a>
+    <a href="./parametres.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Paramètres</span></a>
+  </nav></aside>
+
+<main class="main-content" id="main-content">
+  <div class="page-header"><div><div class="page-title">Conges</div><div class="page-subtitle">Validation des demandes de conge</div></div></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('attente',this)">En attente <span id="badge-attente" style="background:#E8711A;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin-left:6px">0</span></button>
+    <button class="tab-btn" onclick="switchTab('tous',this)">Toutes les demandes</button>
+  </div>
+  <div id="tab-attente">
+    <div class="card" style="margin-top:0">
+      <div class="table-wrapper"><table class="data-table">
+        <thead><tr><th>Employe</th><th>Service</th><th>Type</th><th>Du</th><th>Au</th><th>Motif</th><th>Actions</th></tr></thead>
+        <tbody id="tbody-attente"><tr><td colspan="7" class="table-empty"><span class="loader-spinner"></span></td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div id="tab-tous" class="hidden">
+    <div class="filter-bar">
+      <div class="filter-group"><label class="filter-label">Statut</label>
+        <select id="f-statut" class="filter-input" onchange="loadTous()"><option value="">Tous</option><option value="EN_ATTENTE">En attente</option><option value="APPROUVEE">Approuvees</option><option value="REFUSEE">Refusees</option></select>
+      </div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <div class="table-wrapper"><table class="data-table">
+        <thead><tr><th>Employe</th><th>Type</th><th>Du</th><th>Au</th><th>Statut</th><th>Commentaire</th></tr></thead>
+        <tbody id="tbody-tous"><tr><td colspan="6" class="table-empty"><span class="loader-spinner"></span></td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+</div>
+<div id="toast-container"></div>
+
+<div class="modal-overlay" id="modal-traitement" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header"><span class="modal-title" id="modal-trait-title">Traiter la demande</span><button class="modal-close" onclick="closeModal('modal-traitement')">&times;</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="t-conge-id">
+      <input type="hidden" id="t-action">
+      <div id="conge-detail" style="background:var(--color-bg);padding:14px;border-radius:8px;margin-bottom:16px;font-size:13px"></div>
+      <div class="form-group"><label class="form-label">Commentaire (optionnel)</label>
+        <textarea id="t-commentaire" class="form-input" rows="3" placeholder="Motif de la decision..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-traitement')">Annuler</button>
+      <button class="btn btn-primary" id="btn-confirmer-trait" onclick="confirmerTraitement()">Confirmer</button>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/api.js"></script><script src="../assets/js/auth.js"></script><script src="../assets/js/utils.js"></script><script src="./admin.js"></script>
+<script>
+
+checkAuth(['ADMIN','RH']);
+utils.init();
+async function loadAttente() {
+  const raw  = await api.conges.getPending();
+  const data = Array.isArray(raw) ? raw : [];
+  document.getElementById('badge-attente').textContent = data.length;
+  const tbody = document.getElementById('tbody-attente');
+  if (!data.length) { utils.showEmptyTable(tbody, 7, 'Aucune demande en attente'); return; }
+    tbody.innerHTML = data.map(c => {
+    const id = c.id, nom = (c.nom+' '+c.prenom).replace(/"/g,''), type = c.type_conge;
+    const debut = c.date_debut, fin = c.date_fin;
+    return `<tr>
+      <td><strong>${c.nom} ${c.prenom}</strong><br><span class="text-muted">${c.service}</span></td>
+      <td>${utils.badgeTypeConge(type)}</td>
+      <td>${utils.formatDate(debut)}</td>
+      <td>${utils.formatDate(fin)}</td>
+      <td>${c.motif || '-'}</td>
+      <td>${utils.formatDate(c.date_demande)}</td>
+      <td class="actions">
+        <button class="btn btn-success btn-xs" onclick="ouvrirTraitement(${id},'APPROUVEE','${nom}','${type}','${debut}','${fin}')">Approuver</button>
+        <button class="btn btn-danger btn-xs" onclick="ouvrirTraitement(${id},'REFUSEE','${nom}','${type}','${debut}','${fin}')">Refuser</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+async function loadTous() {
+  const statut = document.getElementById('f-statut').value;
+  const tbody  = document.getElementById('tbody-tous');
+  utils.showTableLoader(tbody, 6);
+  const params = statut ? { statut } : {};
+  const data = await api.conges.getAll(params) || [];
+  if (!data.length) { utils.showEmptyTable(tbody, 6, 'Aucune demande'); return; }
+  tbody.innerHTML = data.map(c => '<tr><td><strong>' + c.nom + ' ' + c.prenom + '</strong><br><span class="text-muted">' + c.service + '</span></td><td>' + utils.badgeTypeConge(c.type_conge) + '</td><td>' + utils.formatDate(c.date_debut) + '</td><td>' + utils.formatDate(c.date_fin) + '</td><td>' + utils.badgeConge(c.statut) + '</td><td>' + (c.commentaire_rh || '<span class="text-muted">-</span>') + '</td></tr>').join('');
+}
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['attente','tous'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+  if (tab === 'tous') loadTous();
+}
+function ouvrirTraitement(id, action, nom, type, debut, fin) {
+  document.getElementById('t-conge-id').value = id;
+  document.getElementById('t-action').value   = action;
+  document.getElementById('t-commentaire').value = '';
+  document.getElementById('modal-trait-title').textContent = action === 'APPROUVEE' ? 'Approuver la demande' : 'Refuser la demande';
+  document.getElementById('btn-confirmer-trait').className = 'btn ' + (action === 'APPROUVEE' ? 'btn-success' : 'btn-danger');
+  document.getElementById('conge-detail').innerHTML = '<strong>' + nom + '</strong><br>Type: ' + type + '<br>Periode: du ' + utils.formatDate(debut) + ' au ' + utils.formatDate(fin);
+  openModal('modal-traitement');
+}
+async function confirmerTraitement() {
+  const id         = document.getElementById('t-conge-id').value;
+  const statut     = document.getElementById('t-action').value;
+  const commentaire = document.getElementById('t-commentaire').value;
+  const res = await api.conges.process(id, statut, commentaire);
+  if (res?.message) {
+    utils.showToast(statut === 'APPROUVEE' ? 'Demande approuvee' : 'Demande refusee', 'success');
+    closeModal('modal-traitement');
+    loadAttente();
+  } else utils.showToast(res?.error || 'Erreur', 'error');
+}
+loadAttente();
+</script></body></html>

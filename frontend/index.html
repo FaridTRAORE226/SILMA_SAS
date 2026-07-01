@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILMA — Connexion</title>
+    <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+<div class="login-wrapper">
+
+    <!-- Panneau branding -->
+    <div class="login-branding">
+        <div class="brand-content">
+            <img src="assets/img/logo.png" alt="SILMA SAS" style="height:80px;object-fit:contain">
+
+            <p>Système de gestion des présences<br>et contrôle d'accès</p>
+            <div class="brand-features">
+                <div class="feature">✓ Pointage biométrique AS608</div>
+                <div class="feature">✓ Contrôle d'accès RFID</div>
+                <div class="feature">✓ Gestion des visiteurs</div>
+                <div class="feature">✓ Suivi des congés</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="login-form-side">
+        <div class="login-card">
+            <div class="login-logo-mobile"><img src="assets/img/logo.png" alt="SILMA SAS" style="height:80px;object-fit:contain"></div>
+            <h2>Connexion</h2>
+            <p class="login-subtitle">Accédez à votre espace en saisissant vos identifiants</p>
+
+            <div class="login-error" id="login-error"></div>
+
+            <div class="form-group">
+                <label class="form-label">Nom d'utilisateur</label>
+                <input type="text" id="username" class="form-input" placeholder="Votre identifiant" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mot de passe</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" class="form-input" placeholder="Votre mot de passe" autocomplete="current-password">
+                    <button type="button" class="toggle-pwd" onclick="togglePassword()" title="Afficher/Masquer">
+                        <span id="pwd-icon">👁</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-login" id="btn-login" onclick="handleLogin()">
+                <span id="btn-text">Se connecter</span>
+                <span id="btn-loader" class="loader-spin hidden">⟳</span>
+            </button>
+
+            <p class="login-footer">SILMA SAS — Ouagadougou, Burkina Faso</p>
+        </div>
+    </div>
+</div>
+
+<script src="./assets/js/api.js"></script>
+<script src="./assets/js/auth.js"></script>
+<script src="./login.js"></script>
+</body>
+</html>

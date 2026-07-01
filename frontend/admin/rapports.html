@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SILMA — Rapports de presence</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="./admin.css"></head>
+<body>
+<header class="header">
+  <div class="header-left"><button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+  <div class="header-brand"><img src="../assets/img/logo.png" alt="SILMA SAS" style="height:46px;object-fit:contain"></div></div>
+  <div class="header-right"><div class="header-user"><div class="user-avatar" id="user-avatar"></div><span id="header-username"></span></div>
+  <button class="btn-logout" onclick="logout()">Deconnexion</button></div>
+</header>
+<div class="app-layout">
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar"><nav class="sidebar-nav">
+    <a href="./dashboard.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="./employes.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="nav-label">Employés</span></a>
+    <a href="./zones.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="nav-label">Zones</span></a>
+    <a href="./acces.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="nav-label">Accès</span></a>
+    <a href="./visiteurs.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span class="nav-label">Visiteurs</span></a>
+    <a href="./presence.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Présences</span></a>
+    <a href="./conges.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Congés</span></a>
+    <a href="./rapports.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Rapports</span></a>
+    <a href="./parametres.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Paramètres</span></a>
+  </nav></aside>
+
+<main class="main-content" id="main-content">
+  <div class="page-header"><div><div class="page-title">Rapports de presence</div><div class="page-subtitle">Synthese mensuelle par employe et service</div></div></div>
+
+  <div class="filter-bar">
+    <div class="filter-group"><label class="filter-label">Periode</label><input type="month" id="f-mois" class="filter-input"></div>
+    <div class="filter-group"><label class="filter-label">Service</label>
+      <select id="f-service" class="filter-input"><option value="">Tous les services</option></select>
+    </div>
+    <div class="filter-group" style="justify-content:flex-end;gap:8px">
+      <button class="btn btn-primary" onclick="genererRapport()">Generer</button>
+      <button class="btn btn-secondary" onclick="imprimerRapport()">Imprimer</button>
+    </div>
+  </div>
+  <div class="kpi-grid" id="rapp-kpis" style="display:none">
+    <div class="kpi-card success"><div class="kpi-label">Taux de presence</div><div class="kpi-value" id="r-taux">0%</div></div>
+    <div class="kpi-card secondary"><div class="kpi-label">Employes traites</div><div class="kpi-value" id="r-employes">0</div></div>
+    <div class="kpi-card warning"><div class="kpi-label">Conges approuves</div><div class="kpi-value" id="r-conges">0</div></div>
+  </div>
+  <div class="card" id="card-rapport" style="display:none">
+    <div class="card-header">
+      <span class="card-title" id="rapport-title">Rapport</span>
+    </div>
+    <div class="table-wrapper" id="rapport-wrapper">
+      <table class="data-table" id="rapport-table">
+        <thead><tr><th>Employe</th><th>Service</th><th>Presences</th><th>Absences</th><th>Conges</th><th>Taux</th></tr></thead>
+        <tbody id="tbody-rapport"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</div>
+<div id="toast-container"></div>
+
+<script src="../assets/js/api.js"></script><script src="../assets/js/auth.js"></script><script src="../assets/js/utils.js"></script><script src="./admin.js"></script>
+<script>
+
+checkAuth(['ADMIN','RH']);
+utils.init();
+document.getElementById('f-mois').value = utils.currentMonth();
+async function loadServices() {
+  const data = await api.employes.getAll() || [];
+  const services = [...new Set(data.map(e => e.service))].sort();
+  const sel = document.getElementById('f-service');
+  sel.innerHTML = '<option value="">Tous les services</option>' + services.map(s => '<option value="' + s + '">' + s + '</option>').join('');
+}
+async function genererRapport() {
+  const mois    = document.getElementById('f-mois').value;
+  const service = document.getElementById('f-service').value;
+  if (!mois) { utils.showToast('Selectionnez un mois', 'warning'); return; }
+  const [year, month] = mois.split('-');
+  const debut = year + '-' + month + '-01';
+  const fin   = new Date(year, month, 0).toISOString().split('T')[0];
+  const params = { date_debut: debut + ' 00:00:00', date_fin: fin + ' 23:59:59' };
+  if (service) params.service = service;
+  const data = await api.rapports.getAttendance(params);
+  const tbody = document.getElementById('tbody-rapport');
+  // Extraire le tableau selon le format de réponse backend
+  let arr = [];
+  if (Array.isArray(data))            arr = data;
+  else if (Array.isArray(data?.donnees)) arr = data.donnees;
+  else if (Array.isArray(data?.rapport)) arr = data.rapport;
+  if (!arr.length) { utils.showToast('Aucune donnee pour cette periode', 'info'); return; }
+  const totalPres = arr.reduce((s,r) => s + (r.jours_presents||0), 0);
+  const totalAbs  = arr.reduce((s,r) => s + (r.jours_absents||0), 0);
+  const totalJours = totalPres + totalAbs;
+  document.getElementById('r-taux').textContent     = totalJours > 0 ? Math.round(totalPres/totalJours*100) + '%' : '-';
+  document.getElementById('r-employes').textContent  = arr.length;
+  document.getElementById('r-conges').textContent    = arr.reduce((s,r) => s + (r.conges_approuves||0), 0);
+  document.getElementById('rapp-kpis').style.display = 'grid';
+  document.getElementById('rapport-title').textContent = 'Rapport ' + new Date(mois+'-01').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}) + (service ? ' — ' + service : '');
+  document.getElementById('card-rapport').style.display = 'block';
+  tbody.innerHTML = arr.map(r => {
+    const total = (r.jours_presents||0) + (r.jours_absents||0);
+    const taux  = total > 0 ? Math.round((r.jours_presents||0)/total*100) + '%' : '-';
+    return '<tr><td><strong>' + r.nom + ' ' + r.prenom + '</strong></td><td>' + r.service + '</td><td><strong style="color:var(--color-success)">' + (r.jours_presents||0) + '</strong></td><td><strong style="color:var(--color-danger)">' + (r.jours_absents||0) + '</strong></td><td>' + (r.conges_approuves||0) + '</td><td>' + taux + '</td></tr>';
+  }).join('');
+}
+function imprimerRapport() {
+  const card = document.getElementById('card-rapport');
+  if (card.style.display === 'none') { utils.showToast('Generez d abord un rapport', 'warning'); return; }
+  window.print();
+}
+loadServices();
+</script></body></html>

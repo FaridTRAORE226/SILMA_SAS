@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SILMA — Parametres</title>
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="./admin.css"></head>
+<body>
+<header class="header">
+  <div class="header-left"><button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+  <div class="header-brand"><img src="../assets/img/logo.png" alt="SILMA SAS" style="height:46px;object-fit:contain"></div></div>
+  <div class="header-right"><div class="header-user"><div class="user-avatar" id="user-avatar"></div><span id="header-username"></span></div>
+  <button class="btn-logout" onclick="logout()">Deconnexion</button></div>
+</header>
+<div class="app-layout">
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar"><nav class="sidebar-nav">
+    <a href="./dashboard.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="./employes.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="nav-label">Employés</span></a>
+    <a href="./zones.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="nav-label">Zones</span></a>
+    <a href="./acces.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="nav-label">Accès</span></a>
+    <a href="./visiteurs.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span class="nav-label">Visiteurs</span></a>
+    <a href="./presence.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span class="nav-label">Présences</span></a>
+    <a href="./conges.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Congés</span></a>
+    <a href="./rapports.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Rapports</span></a>
+    <a href="./parametres.html" class="nav-link admin-only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Paramètres</span></a>
+  </nav></aside>
+
+<main class="main-content" id="main-content">
+  <div class="page-header"><div><div class="page-title">Parametres</div><div class="page-subtitle">Gestion des cartes RFID et configuration systeme</div></div></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Cartes RFID</span>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modal-carte')">+ Ajouter</button>
+      </div>
+      <div class="table-wrapper"><table class="data-table">
+        <thead><tr><th>UID</th><th>Statut</th><th>Assigne a</th><th>Expiration</th><th>Action</th></tr></thead>
+        <tbody id="tbody-cartes"><tr><td colspan="5" class="table-empty"><span class="loader-spinner"></span></td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Statistiques cartes</span></div>
+      <div id="stats-cartes" style="padding:8px 0">
+        <div class="rapport-stat"><span>Total enregistrees</span><strong id="st-total">-</strong></div>
+        <div class="rapport-stat"><span>Disponibles</span><strong id="st-dispo" style="color:var(--color-success)">-</strong></div>
+        <div class="rapport-stat"><span>Attribuees employes</span><strong id="st-emp" style="color:var(--color-secondary)">-</strong></div>
+        <div class="rapport-stat"><span>Visiteurs actifs</span><strong id="st-visit" style="color:var(--color-primary)">-</strong></div>
+        <div class="rapport-stat"><span>Desactivees</span><strong id="st-deact" style="color:var(--color-danger)">-</strong></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<div id="toast-container"></div>
+
+<div class="modal-overlay" id="modal-carte" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header"><span class="modal-title">Ajouter une carte RFID</span><button class="modal-close" onclick="closeModal('modal-carte')">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">UID de la carte *</label>
+        <input type="text" id="c-uid" class="form-input" placeholder="Ex: AB12CD34" style="font-family:monospace;font-size:15px;letter-spacing:2px">
+        <span class="text-muted" style="display:block;margin-top:4px">Entrez l UID tel qu il apparait sur le lecteur RFID</span>
+      </div>
+      <div class="form-group"><label class="form-label">Date d expiration</label>
+        <input type="date" id="c-expiration" class="form-input">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-carte')">Annuler</button>
+      <button class="btn btn-primary" onclick="ajouterCarte()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/api.js"></script><script src="../assets/js/auth.js"></script><script src="../assets/js/utils.js"></script><script src="./admin.js"></script>
+<script>
+
+checkAuth(['ADMIN']);
+utils.init();
+async function loadCartes() {
+  const data = await api.cartes.getAll() || [];
+  const stats = { total: data.length, dispo: 0, emp: 0, visit: 0, deact: 0 };
+  const tbody = document.getElementById('tbody-cartes');
+  data.forEach(c => {
+    if (c.statut === 'DISPONIBLE') stats.dispo++;
+    else if (c.statut === 'EMPLOYE') stats.emp++;
+    else if (c.statut === 'VISITEUR') stats.visit++;
+    else if (c.statut === 'DESACTIVE') stats.deact++;
+  });
+  document.getElementById('st-total').textContent = stats.total;
+  document.getElementById('st-dispo').textContent = stats.dispo;
+  document.getElementById('st-emp').textContent   = stats.emp;
+  document.getElementById('st-visit').textContent = stats.visit;
+  document.getElementById('st-deact').textContent = stats.deact;
+  if (!data.length) { utils.showEmptyTable(tbody, 5, 'Aucune carte enregistree'); return; }
+  tbody.innerHTML = data.map(c => {
+    const statutBadge = c.statut === 'DISPONIBLE' ? '<span class="badge badge-success">Disponible</span>' : c.statut === 'EMPLOYE' ? '<span class="badge badge-secondary">Employe</span>' : c.statut === 'VISITEUR' ? '<span class="badge badge-primary">Visiteur</span>' : '<span class="badge badge-muted">Desactive</span>';
+    return '<tr><td><code style="font-family:monospace;font-size:13px;background:var(--color-bg);padding:2px 6px;border-radius:4px">' + c.uid + '</code></td><td>' + statutBadge + '</td><td>' + (c.assigne_a || '<span class="text-muted">-</span>') + '</td><td>' + (c.date_expiration ? utils.formatDate(c.date_expiration) : '<span class="text-muted">-</span>') + '</td><td>' + ((!c.actif || c.statut === 'DESACTIVEE' || c.statut === 'DESACTIVE')
+      ? '<button class="btn btn-success btn-xs" onclick="activerCarte(' + c.id + ',&quot;' + c.uid + '&quot;)">Reactiver</button>'
+      : '<button class="btn btn-danger btn-xs" onclick="desactiverCarte(' + c.id + ',&quot;' + c.uid + '&quot;)">Desactiver</button>'
+    ) + '</td></tr>';
+  }).join('');
+}
+async function ajouterCarte() {
+  const uid  = document.getElementById('c-uid').value.trim().toUpperCase();
+  const exp  = document.getElementById('c-expiration').value || null;
+  if (!uid) { utils.showToast('L UID est requis', 'warning'); return; }
+  const res = await api.cartes.create({ uid, date_expiration: exp });
+  if (res?.id || res?.message) { utils.showToast('Carte ajoutee', 'success'); closeModal('modal-carte'); document.getElementById('c-uid').value = ''; loadCartes(); }
+  else utils.showToast(res?.error || 'Erreur', 'error');
+}
+async function activerCarte(id, uid) {
+  if (!confirm('Reactiver la carte ' + uid + ' ?')) return;
+  const res = await api.cartes.activate(id);
+  if (res?.message) { utils.showToast('Carte reactivee', 'success'); loadCartes(); }
+  else utils.showToast(res?.error || 'Erreur — verifier que la route /activate existe dans le backend', 'error');
+}
+async function desactiverCarte(id, uid) {
+  if (!confirm('Desactiver la carte ' + uid + ' ?')) return;
+  const res = await api.cartes.deactivate(id);
+  if (res?.message) { utils.showToast('Carte desactivee', 'success'); loadCartes(); }
+  else utils.showToast('Erreur', 'error');
+}
+loadCartes();
+</script></body></html>

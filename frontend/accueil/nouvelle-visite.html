@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILMA — Nouvelle visite</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="./accueil.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+    <div class="header-brand"><img src="../assets/img/logo.png" alt="SILMA SAS" style="height:46px;object-fit:contain"></div>
+  </div>
+  <div class="header-right">
+    <div class="header-user"><div class="user-avatar" id="user-avatar"></div><span id="header-username"></span></div>
+    <button class="btn-logout" onclick="logout()">Déconnexion</button>
+  </div>
+</header>
+<div class="app-layout">
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="./dashboard.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-label">Tableau de bord</span></a>
+      <a href="./visiteurs.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="nav-label">Visiteurs</span></a>
+      <a href="./nouvelle-visite.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="nav-label">Nouvelle visite</span></a>
+    </nav>
+  </aside>
+  <main class="main-content" id="main-content">
+    <div class="page-header">
+      <div><div class="page-title">Nouvelle visite</div><div class="page-subtitle">Enregistrement d'un visiteur</div></div>
+    </div>
+
+    <!-- Wizard Steps -->
+    <div class="wizard-steps">
+      <div class="wizard-step active" id="step-ind-1"><div class="step-num">1</div><span>Visiteur</span></div>
+      <div class="wizard-step" id="step-ind-2"><div class="step-num">2</div><span>Détails</span></div>
+      <div class="wizard-step" id="step-ind-3"><div class="step-num">3</div><span>Confirmation</span></div>
+    </div>
+
+    <!-- ÉTAPE 1 : Identification visiteur -->
+    <div id="step-1" class="card">
+      <div class="card-header"><span class="card-title">Identification du visiteur</span></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nom *</label><input type="text" id="v-nom" class="form-input" placeholder="Nom de famille" oninput="rechercheAuto()"></div>
+        <div class="form-group"><label class="form-label">Prénom *</label><input type="text" id="v-prenom" class="form-input" placeholder="Prénom" oninput="rechercheAuto()"></div>
+      </div>
+      <div id="resultats-recherche" class="hidden" style="margin-bottom:16px">
+        <p class="text-muted mb-8">Visiteur(s) trouvé(s) :</p>
+        <div id="liste-resultats"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Entreprise / Organisation</label><input type="text" id="v-entreprise" class="form-input" placeholder="Nom de l'entreprise (optionnel)"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Téléphone</label><input type="text" id="v-tel" class="form-input" placeholder="Numéro de téléphone"></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="v-email" class="form-input" placeholder="Adresse email"></div>
+      </div>
+      <div id="visiteur-selectionne" class="hidden alert-info"></div>
+      <div class="form-actions" style="border-top:none;margin-top:8px">
+        <button class="btn btn-primary" onclick="goToStep2()">Suivant →</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2 : Détails de la visite -->
+    <div id="step-2" class="card hidden">
+      <div class="card-header"><span class="card-title">Détails de la visite</span></div>
+      <div class="form-group"><label class="form-label">Personne visitée *</label><input type="text" id="v-personne" class="form-input" placeholder="Nom de l'employé visité"></div>
+      <div class="form-group"><label class="form-label">Motif de la visite *</label><textarea id="v-motif" class="form-input" rows="3" placeholder="Décrivez le motif de la visite..."></textarea></div>
+      <div class="form-group">
+        <label class="form-label">Zones autorisées</label>
+        <div id="zones-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <span class="loader-spinner"></span>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Heure de sortie prévue</label><input type="datetime-local" id="v-sortie" class="form-input"></div>
+      <div class="form-actions" style="border-top:none">
+        <button class="btn btn-secondary" onclick="goToStep(1)">← Retour</button>
+        <button class="btn btn-primary" onclick="creerVisite()">Enregistrer la visite</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 3 : Confirmation -->
+    <div id="step-3" class="card hidden" style="text-align:center;padding:40px">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <h2 style="color:var(--color-success);margin-bottom:8px">Visite enregistrée !</h2>
+      <p class="text-muted" id="confirm-msg"></p>
+      <div style="margin-top:24px;padding:16px;background:var(--color-secondary-light);border-radius:8px;display:inline-block">
+        <div class="text-muted" style="font-size:12px;margin-bottom:4px">BADGE RFID ATTRIBUÉ</div>
+        <div style="font-size:24px;font-weight:700;color:var(--color-secondary)" id="confirm-badge">—</div>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-secondary" onclick="window.location.href='./dashboard.html'">Retour au tableau de bord</button>
+        <button class="btn btn-primary" onclick="nouvelleVisite()">Nouvelle visite</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="./accueil.js"></script>
+<script>
+checkAuth(['ACCUEIL']);
+utils.init();
+
+let visiteurId = null;
+let zonesDisponibles = [];
+
+// Chargement des zones dès l'init
+async function initZones() {
+  const zones = await api.zones.getAll() || [];
+  zonesDisponibles = zones;
+  const container = document.getElementById('zones-list');
+  if (!zones.length) { container.innerHTML = '<span class="text-muted">Aucune zone disponible</span>'; return; }
+  container.innerHTML = zones.map(z => `
+    <label style="display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--color-border);border-radius:6px;cursor:pointer;background:var(--color-surface)">
+      <input type="checkbox" value="${z.id}" style="cursor:pointer">
+      <span style="font-size:13px">${z.nom}</span>
+      <span class="text-muted" style="font-size:11px">(niv. ${z.niveau_requis})</span>
+    </label>
+  `).join('');
+}
+initZones();
+
+const rechercheAuto = utils.debounce(async () => {
+  const nom    = document.getElementById('v-nom').value.trim();
+  const prenom = document.getElementById('v-prenom').value.trim();
+  if (nom.length < 2 && prenom.length < 2) { document.getElementById('resultats-recherche').classList.add('hidden'); return; }
+  const res = await api.visiteurs.search(nom, prenom) || [];
+  const container = document.getElementById('resultats-recherche');
+  const liste     = document.getElementById('liste-resultats');
+  if (!res.length) { container.classList.add('hidden'); return; }
+  container.classList.remove('hidden');
+  liste.innerHTML = res.map(v => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--color-border);border-radius:6px;margin-bottom:6px;background:var(--color-surface)">
+      <span><strong>${v.nom} ${v.prenom}</strong>${v.telephone ? ` — ${v.telephone}` : ''}</span>
+      <button class="btn btn-secondary btn-sm" onclick="selectionnerVisiteur(${v.id},'${v.nom}','${v.prenom}')">Sélectionner</button>
+    </div>`).join('');
+}, 400);
+
+function selectionnerVisiteur(id, nom, prenom) {
+  visiteurId = id;
+  document.getElementById('visiteur-selectionne').textContent = `✓ Visiteur sélectionné : ${nom} ${prenom}`;
+  document.getElementById('visiteur-selectionne').classList.remove('hidden');
+  document.getElementById('resultats-recherche').classList.add('hidden');
+  document.getElementById('v-nom').value    = nom;
+  document.getElementById('v-prenom').value = prenom;
+}
+
+async function goToStep2() {
+  const nom    = document.getElementById('v-nom').value.trim();
+  const prenom = document.getElementById('v-prenom').value.trim();
+  if (!nom || !prenom) { utils.showToast('Nom et prénom requis', 'warning'); return; }
+  if (!visiteurId) {
+    const res = await api.visiteurs.create({ nom, prenom, entreprise: document.getElementById('v-entreprise').value, telephone: document.getElementById('v-tel').value, email: document.getElementById('v-email').value });
+    if (res?.id) visiteurId = res.id;
+    else if (res?.visiteur) visiteurId = res.visiteur.id;
+    else { utils.showToast('Erreur lors de l\'enregistrement du visiteur', 'error'); return; }
+  }
+  goToStep(2);
+}
+
+function goToStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById(`step-${i}`).classList.add('hidden');
+    const ind = document.getElementById(`step-ind-${i}`);
+    ind.classList.remove('active','done');
+    if (i < n) ind.classList.add('done');
+  });
+  document.getElementById(`step-${n}`).classList.remove('hidden');
+  document.getElementById(`step-ind-${n}`).classList.add('active');
+}
+
+async function creerVisite() {
+  const personne = document.getElementById('v-personne').value.trim();
+  const motif    = document.getElementById('v-motif').value.trim();
+  if (!personne || !motif) { utils.showToast('Personne visitée et motif requis', 'warning'); return; }
+  const zonesChecked = [...document.querySelectorAll('#zones-list input:checked')].map(el => parseInt(el.value));
+  const sortie = document.getElementById('v-sortie').value || null;
+  const res = await api.visites.create({ visiteur_id: visiteurId, personne_visitee: personne, motif, zones_autorisees: zonesChecked, date_sortie_prevue: sortie });
+  if (res?.session_id) {
+    document.getElementById('confirm-msg').textContent = `Visite créée pour ${document.getElementById('v-nom').value} ${document.getElementById('v-prenom').value}`;
+    document.getElementById('confirm-badge').textContent = res.carte_uid;
+    goToStep(3);
+  } else {
+    utils.showToast(res?.error || 'Erreur lors de la création de la visite', 'error');
+  }
+}
+
+function nouvelleVisite() {
+  visiteurId = null;
+  ['v-nom','v-prenom','v-entreprise','v-tel','v-email','v-personne','v-motif','v-sortie'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('visiteur-selectionne').classList.add('hidden');
+  document.querySelectorAll('#zones-list input').forEach(el => el.checked = false);
+  goToStep(1);
+}
+</script>
+</body>
+</html>

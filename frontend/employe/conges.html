@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILMA — Mes congés</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="./employe.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+    <div class="header-brand"><img src="../assets/img/logo.png" alt="SILMA SAS" style="height:46px;object-fit:contain"></div>
+  </div>
+  <div class="header-right">
+    <div class="header-user"><div class="user-avatar" id="user-avatar"></div><span id="header-username"></span></div>
+    <button class="btn-logout" onclick="logout()">Déconnexion</button>
+  </div>
+</header>
+<div class="app-layout">
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="./dashboard.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-label">Tableau de bord</span></a>
+      <a href="./historique.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="nav-label">Mon historique</span></a>
+      <a href="./conges.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Mes congés</span></a>
+    </nav>
+  </aside>
+  <main class="main-content" id="main-content">
+    <div class="page-header">
+      <div><div class="page-title">Mes congés</div><div class="page-subtitle">Gérez vos demandes de congé</div></div>
+      <button class="btn btn-primary" onclick="openModal('modal-conge')">+ Nouvelle demande</button>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Mes demandes</span></div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Du</th><th>Au</th><th>Motif</th><th>Statut</th><th>Commentaire RH</th></tr></thead>
+          <tbody id="tbody-conges"><tr><td colspan="6" class="table-empty"><span class="loader-spinner"></span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+
+<!-- Modal nouvelle demande -->
+<div class="modal-overlay" id="modal-conge" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header"><span class="modal-title">Nouvelle demande de congé</span><button class="modal-close" onclick="closeModal('modal-conge')">×</button></div>
+    <div class="modal-body">
+      <div id="conflit-alert" class="alert-warning hidden"></div>
+      <div class="form-group">
+        <label class="form-label">Type de congé</label>
+        <select id="c-type" class="form-input">
+          <option value="ANNUEL">Congé annuel</option>
+          <option value="MALADIE">Congé maladie</option>
+          <option value="EXCEPTIONNEL">Congé exceptionnel</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date de début</label><input type="date" id="c-debut" class="form-input"></div>
+        <div class="form-group"><label class="form-label">Date de fin</label><input type="date" id="c-fin" class="form-input"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Motif (optionnel)</label><textarea id="c-motif" class="form-input" rows="3" placeholder="Précisez le motif de votre demande..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-conge')">Annuler</button>
+      <button class="btn btn-primary" id="btn-submit-conge" onclick="submitConge()">Soumettre la demande</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="./employe.js"></script>
+<script>
+checkAuth(['EMPLOYE']);
+utils.init();
+const user = getUser();
+
+async function loadConges() {
+  const tbody = document.getElementById('tbody-conges');
+  utils.showTableLoader(tbody, 6);
+  const data = await api.conges.getByEmploye(user.id) || [];
+  if (!data.length) { utils.showEmptyTable(tbody, 6, 'Aucune demande de congé'); return; }
+  tbody.innerHTML = data.map(c => `<tr>
+    <td>${utils.badgeTypeConge(c.type_conge)}</td>
+    <td>${utils.formatDate(c.date_debut)}</td>
+    <td>${utils.formatDate(c.date_fin)}</td>
+    <td>${c.motif || '<span class="text-muted">—</span>'}</td>
+    <td>${utils.badgeConge(c.statut)}</td>
+    <td>${c.commentaire_rh || '<span class="text-muted">—</span>'}</td>
+  </tr>`).join('');
+}
+
+async function submitConge() {
+  const type  = document.getElementById('c-type').value;
+  const debut = document.getElementById('c-debut').value;
+  const fin   = document.getElementById('c-fin').value;
+  const motif = document.getElementById('c-motif').value;
+  if (!debut || !fin) { utils.showToast('Sélectionnez les dates', 'warning'); return; }
+  if (debut > fin)    { utils.showToast('La date de début doit être avant la date de fin', 'error'); return; }
+
+  const btn = document.getElementById('btn-submit-conge');
+  btn.disabled = true; btn.textContent = 'Envoi...';
+  const res = await api.conges.create({ employe_id: user.id, type_conge: type, date_debut: debut, date_fin: fin, motif });
+  btn.disabled = false; btn.textContent = 'Soumettre la demande';
+
+  if (res?.id) {
+    if (res.conflits_detectes > 0) {
+      const al = document.getElementById('conflit-alert');
+      al.textContent = `⚠ ${res.conflits_detectes} collègue(s) de votre service sont déjà en congé sur cette période.`;
+      al.classList.remove('hidden');
+    }
+    utils.showToast('Demande soumise avec succès', 'success');
+    closeModal('modal-conge');
+    document.getElementById('conflit-alert').classList.add('hidden');
+    document.getElementById('c-debut').value = '';
+    document.getElementById('c-fin').value   = '';
+    document.getElementById('c-motif').value = '';
+    loadConges();
+  } else {
+    utils.showToast(res?.error || 'Erreur lors de la soumission', 'error');
+  }
+}
+
+loadConges();
+</script>
+</body>
+</html>
